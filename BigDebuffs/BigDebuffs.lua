@@ -1155,7 +1155,7 @@ local function CompactUnitFrame_UpdateDebuffs_Hook(frame)
                 CompactUnitFrame_UtilSetDebuff(debuffFrame, frame.displayedUnit, index, filter, true, false);
                 frameNum = frameNum + 1;
                 --Boss debuffs are about twice as big as normal debuffs, so display one less.
-                local bossDebuffScale = min((debuffFrame.baseSize + BOSS_DEBUFF_SIZE_INCREASE)/debuffFrame.baseSize)
+                local bossDebuffScale = (min(debuffFrame.baseSize + BOSS_DEBUFF_SIZE_INCREASE, debuffFrame.maxHeight)/debuffFrame.baseSize);
                 maxDebuffs = maxDebuffs - (bossDebuffScale - 1);
             end
         else
