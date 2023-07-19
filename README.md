@@ -1,7 +1,7 @@
 # BigDebuffs for WotLK (3.3.5a - Private Server)
 **`BigDebuffs is an extremely lightweight addon that hooks the Blizzard raid frames to increase the debuff size of crowd control effects. Additionally, it replaces unit frame portraits with debuff durations when important debuffs are present.`**
 
-<img src="https://i.imgur.com/zWXfMNU.png" width="50%">
+<img src="https://i.imgur.com/phPWWIn.jpg" width="50%">
 
 ---
 
