@@ -1108,8 +1108,7 @@ local function CompactUnitFrame_UtilIsPriorityDebuff_BD(unit, index, filter)
 end
 
 local function CompactUnitFrame_UtilShouldDisplayBuff(unit, index, filter)
-    local name, icon, count, debuffType, duration, expirationTime, unitCaster, canStealOrPurge, _, spellId = UnitBuff(unit, index, filter);
-    local selfBuff, canApplyAura = SpellIsSelfBuff(spellId)
+    local name, icon, count, debuffType, duration, expirationTime, unitCaster, canStealOrPurge, _, spellId, canApplyAura = UnitBuff(unit, index, filter);
 
     local hasCustom, alwaysShowMine, showForMySpec = SpellGetVisibilityInfo(spellId, UnitAffectingCombat("player") and "RAID_INCOMBAT" or "RAID_OUTOFCOMBAT");
     local showAllClassBuffs = BigDebuffs.db.profile.raidFrames.showAllClassBuffs and canApplyAura
@@ -1118,7 +1117,7 @@ local function CompactUnitFrame_UtilShouldDisplayBuff(unit, index, filter)
         return showForMySpec or (alwaysShowMine and (showAllClassBuffs or unitCaster == "player" or unitCaster == "pet" or unitCaster == "vehicle"));
     else
         return (showAllClassBuffs or unitCaster == "player" or unitCaster == "pet" or unitCaster == "vehicle") and
-            canApplyAura and not selfBuff;
+            canApplyAura and not SpellIsSelfBuff(spellId);
     end
 end
 
