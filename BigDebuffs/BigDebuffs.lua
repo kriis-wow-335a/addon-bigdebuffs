@@ -1550,11 +1550,9 @@ function BigDebuffs:ADDON_LOADED(Self, AddOn)
 end
 
 function BigDebuffs:PLAYER_ENTERING_WORLD()
-	if ( CRF ) then
-		for i = 1, #units do
-	        self:AttachUnitFrame(units[i])
-	    end
-	end
+	for i = 1, #units do
+        self:AttachUnitFrame(units[i])
+    end
 end
 
 SLASH_BigDebuffs1 = "/bd"
