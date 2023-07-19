@@ -1163,24 +1163,6 @@ local function CompactUnitFrame_UpdateDebuffs_Hook(frame)
         end
         index = index + 1;
     end
-    --Then we go through all the buffs looking for any boss flagged ones.
-    index = 1;
-    while (frameNum <= maxDebuffs) do
-        local debuffName = UnitBuff(frame.displayedUnit, index, filter);
-        if (debuffName) then
-            if (CompactUnitFrame_UtilIsBossDebuff(frame.displayedUnit, index, filter, true)) then
-                local debuffFrame = frame.debuffFrames[frameNum];
-                CompactUnitFrame_UtilSetDebuff(debuffFrame, frame.displayedUnit, index, filter, true, true);
-                frameNum = frameNum + 1;
-                --Boss debuffs are about twice as big as normal debuffs, so display one less.
-                local bossDebuffScale = (debuffFrame.baseSize + BOSS_DEBUFF_SIZE_INCREASE) / debuffFrame.baseSize
-                maxDebuffs = maxDebuffs - (bossDebuffScale - 1);
-            end
-        else
-            break;
-        end
-        index = index + 1;
-    end
 
     --Now we go through the debuffs with a priority (e.g. Weakened Soul and Forbearance)
     index = 1;
