@@ -1458,7 +1458,7 @@ function BigDebuffs:UNIT_AURA(unit)
     end
 
     if debuff then
-        if duration < 1 then duration = 1 end -- auras like Solar Beam don't have a duration
+        if duration < 1 then duration = -1 end -- auras like Solar Beam don't have a duration
 
         if frame.current ~= icon then
             if frame.blizzard then
