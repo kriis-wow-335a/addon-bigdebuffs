@@ -36,13 +36,16 @@ local defaults = {
             special = 30,
             pve = 50,
             warningList = {
-                [212183] = true, -- Smoke Bomb
-                [81261] = true, -- Solar Beam
-                [316099] = true, -- Unstable Affliction
-                [342938] = true, -- Unstable Affliction
+                [30108] = true, -- Unstable Affliction
+                [30404] = true, -- Unstable Affliction
+                [30405] = true, -- Unstable Affliction
+                [47841] = true, -- Unstable Affliction
+                [47843] = true, -- Unstable Affliction
                 [34914] = true, -- Vampiric Touch
-				[383005] = true, -- Chrono Loop
-				[375901] = true, -- Mindgames
+                [34916] = true, -- Vampiric Touch
+                [34917] = true, -- Vampiric Touch
+                [48159] = true, -- Vampiric Touch
+                [48160] = true, -- Vampiric Touch
             },
             inRaid = {
                 hide = false,
@@ -805,7 +808,6 @@ function BigDebuffs:COMBAT_LOG_EVENT_UNFILTERED(Self, ...)
 
             self.units[destGUID] = self.units[destGUID] or {}
             self.units[destGUID].expires = GetTime() + duration
-            self.units[destGUID].spellId = spellId
             self.units[destGUID].duration = duration
             self.units[destGUID].spellId = spell.parent and spell.parent or spellId
 
@@ -963,6 +965,12 @@ function BigDebuffs:IsDispellable(unit, dispelType)
 end
 
 function BigDebuffs:GetDebuffSize(id, dispellable)
+    if self.db.profile.raidFrames.warningList[id] then
+        if self.db.profile.raidFrames.warning > 0 then
+            return self.db.profile.raidFrames.warning
+        end
+    end
+
     if self.db.profile.raidFrames.pve > 0 then
         local _, instanceType = IsInInstance()
         if dispellable and instanceType and (instanceType == "raid" or instanceType == "party") then

@@ -30,7 +30,13 @@ addon.WarningDebuffs = {
     30108, -- Unstable Affliction
     30404, -- Unstable Affliction
     30405, -- Unstable Affliction
+    47841, -- Unstable Affliction
+    47843, -- Unstable Affliction
     34914, -- Vampiric Touch
+    34916, -- Vampiric Touch
+    34917, -- Vampiric Touch
+    48159, -- Vampiric Touch
+    48160, -- Vampiric Touch
 }
 
 -- Make sure we always see these debuffs, but don't make them bigger

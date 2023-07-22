@@ -231,13 +231,13 @@ function BigDebuffs:SetupOptions()
             vers = {
                 order = 1,
                 type = "description",
-                name = "|cffffd700"..L["Version"].."|r "..GetAddOnMetadata("BigDebuffs", "Version").."\n",
+                name = "|cffffd700 "..L["Version"].."|r "..GetAddOnMetadata("BigDebuffs", "Version")..", |cffffd700Based on BigDebuffs|r v11.27\n",
                 cmdHidden = true
             },
             desc = {
                 order = 2,
                 type = "description",
-                name = "|cffffd700 "..L["Author"].."|r Jordon\n",
+                name = "|cffffd700 "..L["Author"].."|r Jordon".."|cffffd700 Backported by|r Tsoukie\n",
                 cmdHidden = true
             },
             test = {
