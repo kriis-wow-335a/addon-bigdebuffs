@@ -9,7 +9,7 @@
         <Scripts>
             <OnEnter>
                 GameTooltip:SetOwner(self, "ANCHOR_RIGHT", 0, 0);
-                if self.spellId then
+                if self.spellId and self.spellId ~= true then
                     GameTooltip:SetSpellByID(self.spellId);
                 end
             </OnEnter>
@@ -25,14 +25,6 @@
         <Anchors>
             <Anchor point="CENTER"/>
         </Anchors>
-        <NormalTexture name="$parentNormalTexture" parentKey="NormalTexture">
-            <Anchors>
-                <Anchor point="TOPLEFT" x="-15" y="15"/>
-                <Anchor point="BOTTOMRIGHT" x="15" y="-15"/>
-            </Anchors>
-        </NormalTexture>
-        <HighlightTexture/>
-        <PushedTexture/>
         <Layers>
             <Layer level="BACKGROUND">
                 <Texture name="$parentIcon" parentKey="icon"/>
