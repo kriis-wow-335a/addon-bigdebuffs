@@ -9,26 +9,25 @@
 ### 📥 [Installation](#-installation-1)
 ### 📋 [Report Issue](https://gitlab.com/Tsoukie/bigdebuffs-3.3.5/-/issues)
 ### 💬 [FAQ](#-faq-1)
-### ❤️ [Credits](#%EF%B8%8F-credits-1)
+### ❤️ [Support & Credit](#%EF%B8%8F-support-credit-1)
 
 ---
 ### Features:
-- **CompactRaidFrame** • _Full support for [CompactRaidFrame](https://gitlab.com/Tsoukie/compactraidframe-3.3.5)_
-- **Anchor** • _Anchor BigDebuffs to the inner (default), left, or right of the raid frames_
-- **Increase Maximum Buffs** • _Sets the maximum buffs displayed to six_
-- **Scale** • _Set the scale of the various types of debuffs_
-- **Warning Debuffs** • _Always show warning debuffs when BigDebuffs are displayed_
-- **Unit Frames** • _Show BigDebuffs on the unit frames_
-- **Profiles** • _Create custom profiles_
+- **CompactRaidFrame:** _Full support for [CompactRaidFrame](https://gitlab.com/Tsoukie/compactraidframe-3.3.5)_
+- **Anchor:** _Anchor BigDebuffs to the inner (default), left, or right of the raid frames_
+- **Increase Maximum Buffs:** _Sets the maximum buffs displayed to six_
+- **Scale:** _Set the scale of the various types of debuffs_
+- **Warning Debuffs:** _Always show warning debuffs when BigDebuffs are displayed_
+- **Unit Frames:** _Show BigDebuffs on the unit frames_
+- **Profiles:** _Create custom profiles_
 
 ### Commands:
-- **`/bd`** - _Display config window_
+- **`/bd`** _Display config window_
 
 <!-- blank line -->
 <br>
 <!-- blank line -->
 
----
 # 📥 Installation
 
 1. Download Latest Release `[.zip, .gz, ...]`:
@@ -43,22 +42,30 @@
 <br>
 <!-- blank line -->
 
----
+
 # 💬 FAQ
 
-- **Why do we have to download two addons?** It's easier to maintain/update compatibility and improvements across multiple addons at the moment. Perhaps at some point ClassicAPI will be embedded into this removing the dependency.
+> Does this have nameplate crowd control?
 
-- **Does this have nameplate crowd control?** No. It was completely removed due to limitations with the older (3.3.5a) client.
+No. It was completely removed due to limitations with the older (3.3.5a) client.
 
-- **I found a bug!** Please 📋 [report the issue](https://gitlab.com/Tsoukie/bigdebuffs-3.3.5/-/issues) with as much detail as possible.
+> I found a bug!
+
+Please 📋 [report the issue](https://gitlab.com/Tsoukie/bigdebuffs-3.3.5/-/issues) with as much detail as possible.
 
 <!-- blank line -->
 <br>
 <!-- blank line -->
 
----
-# ❤️ Credits
 
+# ❤️ Support & Credit
+ 
+If you wish to show some support you can do so [here](https://streamlabs.com/tsoukielol/tip). Tips are completely voluntary and aren't required to download my projects, however, they are _very_ much appreciated. They allow me to devote more time to creating things I truly enjoy. 💜
+
+<!-- blank line -->
+<br>
+<!-- blank line -->
+  
 _This_ version is modified and maintained by [Tsoukie](https://gitlab.com/Tsoukie/) and is **not** related or affiliated with any other version.
 
 ### Original AddOn
