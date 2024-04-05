@@ -48,9 +48,9 @@ addon.PriorityDebuffs = {
     21552, -- Mortal Strike
     21553, -- Mortal Strike
     47486, -- Mortal Strike
-	56112, -- Furious Attacks
-	57975, -- Wound Poison
-	49050, -- Aimed Shot
+    56112, -- Furious Attacks
+    57975, -- Wound Poison
+    49050, -- Aimed Shot
     9035, -- Hex of Weakness
     19281, -- Hex of Weakness
     19282, -- Hex of Weakness
@@ -374,7 +374,7 @@ addon.Spells = {
     [5384] = { type = BUFF_DEFENSIVE }, -- Feign Death
     [24394] = { type = CROWD_CONTROL }, -- Intimidation
     [19577] = { type = BUFF_OFFENSIVE, parent = 24394 }, -- Intimidation (Buff)
-	[49050] = { type = BUFF_OTHER }, -- Aimed Shot
+    [49050] = { type = BUFF_OTHER }, -- Aimed Shot
 
 
     -- Druid
@@ -542,6 +542,7 @@ addon.Spells = {
     [45182] = { type = BUFF_DEFENSIVE }, -- Cheating Death
     [14177] = { type = BUFF_OFFENSIVE }, -- Cold Blood
     [14251] = { type = BUFF_OTHER }, -- Riposte (Rogue)
+    [57975] = { type = BUFF_OTHER }, -- Wound Poison  
 
     -- Warrior
 
@@ -580,7 +581,7 @@ addon.Spells = {
     [676] = { type = BUFF_OTHER }, -- Disarm
     [23920] = { type = IMMUNITY_SPELL }, -- Spell Reflection
     [12976] = { type = BUFF_DEFENSIVE }, -- Last Stand
-	[56112] = { type = BUFF_OTHER }, -- Furious Attacks
+    [56112] = { type = BUFF_OTHER }, -- Furious Attacks
     [12294] = { type = BUFF_OTHER }, -- Mortal Strike
         [21551] = { parent = 12294 },
         [21552] = { parent = 12294 },
