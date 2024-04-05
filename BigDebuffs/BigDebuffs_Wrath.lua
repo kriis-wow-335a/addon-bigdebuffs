@@ -47,6 +47,7 @@ addon.PriorityDebuffs = {
     21551, -- Mortal Strike
     21552, -- Mortal Strike
     21553, -- Mortal Strike
+    47486, -- Mortal Strike
     9035, -- Hex of Weakness
     19281, -- Hex of Weakness
     19282, -- Hex of Weakness
@@ -581,5 +582,6 @@ addon.Spells = {
         [21553] = { parent = 12294 },
         [25248] = { parent = 12294 },
         [30330] = { parent = 12294 },
+        [47486] = { parent = 12294 }, -- level 80 MS
 
 }
