@@ -155,7 +155,7 @@ addon.Spells = {
     [48792] = { type = BUFF_DEFENSIVE, },  -- Icebound Fortitude
     [49028] = { type = BUFF_OFFENSIVE, },  -- Dancing Rune Weapon // might not work - spell id vs aura
     [49039] = { type = IMMUNITY_SPELL, },  -- Lichborne
-    [49203] = { type = CROWD_CONTROL, }, -- Hungering Cold
+    [51209] = { type = CROWD_CONTROL, }, -- Hungering Cold
     [50461] = { type = BUFF_DEFENSIVE, },  -- Anti-Magic Zone
 
     -- Priest
