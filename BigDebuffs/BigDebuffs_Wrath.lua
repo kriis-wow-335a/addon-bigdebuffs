@@ -47,8 +47,8 @@ addon.PriorityDebuffs = {
     21551, -- Mortal Strike
     21552, -- Mortal Strike
     21553, -- Mortal Strike
-   	25248, -- Mortal Strike
-   	30330, -- Mortal Strike
+    25248, -- Mortal Strike
+    30330, -- Mortal Strike
     47485, -- Mortal Strike
     47486, -- Mortal Strike
     56112, -- Furious Attacks
@@ -59,12 +59,12 @@ addon.PriorityDebuffs = {
     27189, -- Wound Poison V
     57974, -- Wound Poison VI
     57975, -- Wound Poison VII
-	19434, -- Aimed Shot
+    19434, -- Aimed Shot
     20900, -- Aimed Shot
     20901, -- Aimed Shot
     20902, -- Aimed Shot
     20903, -- Aimed Shot
-   	20904, -- Aimed Shot
+    20904, -- Aimed Shot
     27065, -- Aimed Shot
     49049, -- Aimed Shot
     49050, -- Aimed Shot
@@ -570,12 +570,12 @@ addon.Spells = {
     [14177] = { type = BUFF_OFFENSIVE }, -- Cold Blood
     [14251] = { type = BUFF_OTHER }, -- Riposte (Rogue)
     [13218] = { type = BUFF_OTHER }, -- Wound Poison
-    	[13222] = { parent = 13218 }, -- Wound Poison II
-    	[13223] = { parent = 13218 }, -- Wound Poison III
-    	[13224] = { parent = 13218 }, -- Wound Poison IV
-    	[27189] = { parent = 13218 }, -- Wound Poison V
-    	[57974] = { parent = 13218 }, -- Wound Poison VI
-    	[57975] = { parent = 13218 }, -- Wound Poison VII
+        [13222] = { parent = 13218 }, -- Wound Poison II
+        [13223] = { parent = 13218 }, -- Wound Poison III
+        [13224] = { parent = 13218 }, -- Wound Poison IV
+        [27189] = { parent = 13218 }, -- Wound Poison V
+        [57974] = { parent = 13218 }, -- Wound Poison VI
+        [57975] = { parent = 13218 }, -- Wound Poison VII
 
     -- Warrior
 
