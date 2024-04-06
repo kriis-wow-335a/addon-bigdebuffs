@@ -47,9 +47,26 @@ addon.PriorityDebuffs = {
     21551, -- Mortal Strike
     21552, -- Mortal Strike
     21553, -- Mortal Strike
+   	25248, -- Mortal Strike
+   	30330, -- Mortal Strike
+    47485, -- Mortal Strike
     47486, -- Mortal Strike
     56112, -- Furious Attacks
-    57975, -- Wound Poison
+    13218, -- Wound Poison
+    13222, -- Wound Poison II
+    13223, -- Wound Poison III
+    13224, -- Wound Poison IV
+    27189, -- Wound Poison V
+    57974, -- Wound Poison VI
+    57975, -- Wound Poison VII
+	19434, -- Aimed Shot
+    20900, -- Aimed Shot
+    20901, -- Aimed Shot
+    20902, -- Aimed Shot
+    20903, -- Aimed Shot
+   	20904, -- Aimed Shot
+    27065, -- Aimed Shot
+    49049, -- Aimed Shot
     49050, -- Aimed Shot
     9035, -- Hex of Weakness
     19281, -- Hex of Weakness
@@ -374,7 +391,15 @@ addon.Spells = {
     [5384] = { type = BUFF_DEFENSIVE }, -- Feign Death
     [24394] = { type = CROWD_CONTROL }, -- Intimidation
     [19577] = { type = BUFF_OFFENSIVE, parent = 24394 }, -- Intimidation (Buff)
-    [49050] = { type = BUFF_OTHER }, -- Aimed Shot
+    [19434] = { type = BUFF_OTHER }, -- Aimed Shot
+        [20900] = { parent = 19434 },
+        [20901] = { parent = 19434 },
+        [20902] = { parent = 19434 },
+        [20903] = { parent = 19434 },
+        [20904] = { parent = 19434 },
+        [27065] = { parent = 19434 },
+        [49049] = { parent = 19434 },
+        [49050] = { parent = 19434 },
 
 
     -- Druid
@@ -474,11 +499,13 @@ addon.Spells = {
         [8458] = { parent = 543 },
         [10223] = { parent = 543 },
         [10225] = { parent = 543 },
+        [43010] = { parent = 543 },
     [6143] = { type = BUFF_DEFENSIVE }, -- Frost Ward
         [8461] = { parent = 6143 },
         [8462] = { parent = 6143 },
         [10177] = { parent = 6143 },
         [28609] = { parent = 6143 },
+        [43012] = { parent = 6143 },
     [12355] = { type = CROWD_CONTROL }, -- Impact Stun
     [12494] = { type = ROOT }, -- Frostbite
     [122] = { type = ROOT }, -- Frost Nova
@@ -542,7 +569,13 @@ addon.Spells = {
     [45182] = { type = BUFF_DEFENSIVE }, -- Cheating Death
     [14177] = { type = BUFF_OFFENSIVE }, -- Cold Blood
     [14251] = { type = BUFF_OTHER }, -- Riposte (Rogue)
-    [57975] = { type = BUFF_OTHER }, -- Wound Poison  
+    [13218] = { type = BUFF_OTHER }, -- Wound Poison
+    	[13222] = { parent = 13218 }, -- Wound Poison II
+    	[13223] = { parent = 13218 }, -- Wound Poison III
+    	[13224] = { parent = 13218 }, -- Wound Poison IV
+    	[27189] = { parent = 13218 }, -- Wound Poison V
+    	[57974] = { parent = 13218 }, -- Wound Poison VI
+    	[57975] = { parent = 13218 }, -- Wound Poison VII
 
     -- Warrior
 
@@ -588,6 +621,7 @@ addon.Spells = {
         [21553] = { parent = 12294 },
         [25248] = { parent = 12294 },
         [30330] = { parent = 12294 },
-        [47486] = { parent = 12294 }, -- level 80 MS
+        [47485] = { parent = 12294 },
+        [47486] = { parent = 12294 },
 
 }
