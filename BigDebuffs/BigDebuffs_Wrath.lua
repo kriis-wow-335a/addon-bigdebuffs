@@ -355,6 +355,7 @@ addon.Spells = {
     [53543] = { type = CROWD_CONTROL, }, -- Snatch (Pet Disarm)
     [53548] = { type = ROOT, }, -- Pin (Pet)
     [53562] = { type = CROWD_CONTROL, }, -- Ravage (Pet)
+    [55509] = { type = ROOT, }, -- Venom Web Spray (Pet)
     [60210] = { type = CROWD_CONTROL, }, -- Freezing Arrow Effect
 
     [27046] = { type = BUFF_DEFENSIVE }, -- Mend Pet
@@ -380,6 +381,7 @@ addon.Spells = {
     [19185] = { type = ROOT }, -- Entrapment
         [64803] = { parent = 19185 },
         [64804] = { parent = 19185 },
+    [47168] = { type = ROOT }, -- Improved Wing Clip
     [19503] = { type = CROWD_CONTROL }, -- Scatter Shot
     [25999] = { type = ROOT }, -- Boar Charge
     [3034] = { type = ROOT }, -- Viper Sting
@@ -592,6 +594,7 @@ addon.Spells = {
     [60503] = { type = BUFF_OFFENSIVE, }, -- Taste for Blood
     [64849] = { type = BUFF_OFFENSIVE, }, -- Unrelenting Assault (1/2)
     [65925] = { type = BUFF_OFFENSIVE, }, -- Unrelenting Assault (2/2)
+	[58373] = { type = ROOT }, -- Glyph of Hamstring
 
     [18498] = { type = CROWD_CONTROL }, -- Improved Shield Bash
     [20230] = { type = IMMUNITY }, -- Retaliation

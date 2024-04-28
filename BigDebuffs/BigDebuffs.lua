@@ -1466,7 +1466,7 @@ function BigDebuffs:UNIT_AURA(unit)
     end
 
     if debuff then
-        if duration < 1 then duration = -1 end -- auras like Solar Beam don't have a duration
+        if duration < 1 then expires = 0 duration = -1 end -- auras like Solar Beam don't have a duration
 
         if frame.current ~= icon then
             if frame.blizzard then
@@ -1482,6 +1482,7 @@ function BigDebuffs:UNIT_AURA(unit)
                 SetPortraitToTexture(frame.icon, icon)
             else
                 frame.icon:SetTexture(icon)
+                frame.icon:SetTexCoord(0, 1, 0, 1)
             end
         end
 
@@ -1540,7 +1541,7 @@ end
 
 function BigDebuffs:PLAYER_ENTERING_WORLD()
 	for i = 1, #units do
-        self:AttachUnitFrame(units[i])
+        self:UNIT_AURA(units[i])
     end
 end
 
