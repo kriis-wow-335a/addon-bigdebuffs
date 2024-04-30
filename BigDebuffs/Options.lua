@@ -231,7 +231,7 @@ function BigDebuffs:SetupOptions()
             vers = {
                 order = 1,
                 type = "description",
-                name = "|cffffd700 "..L["Version"].."|r "..GetAddOnMetadata("BigDebuffs", "Version")..", |cffffd700Based on BigDebuffs|r v11.27\n",
+                name = "|cffffd700 "..L["Version"].."|r "..GetAddOnMetadata("BigDebuffs", "Version").."|cffffd700, Based on BigDebuffs|r v11.27\n",
                 cmdHidden = true
             },
             desc = {
