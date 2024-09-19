@@ -3,7 +3,6 @@
 
 local addonName, addon = ...
 
-local CRF
 local UnitChannelInfo = C_UnitChannelInfo
 local GetSpellTexture = C_GetSpellTexture
 
@@ -631,14 +630,14 @@ function BigDebuffs:AttachUnitFrame(unit)
     if frame.anchor then
         if frame.blizzard then
             -- Blizzard Frame
-			if frame.anchor.SetDrawLayer then frame.anchor:SetDrawLayer("BACKGROUND") end
+            if frame.anchor.SetDrawLayer then frame.anchor:SetDrawLayer("BACKGROUND") end
             local parent = frame.anchor.portrait and frame.anchor.portrait:GetParent() or frame.anchor:GetParent()
             frame:SetParent(parent)
             if unit == "player" then
-				frame:SetFrameLevel(parent:GetFrameLevel() + 1)
-			else
-				frame:SetFrameLevel(parent:GetFrameLevel())
-			end
+                frame:SetFrameLevel(parent:GetFrameLevel() + 1)
+            else
+                frame:SetFrameLevel(parent:GetFrameLevel())
+            end
 
             if frame.anchor.portrait then
                 frame.anchor.portrait:SetDrawLayer("BACKGROUND")
@@ -721,7 +720,7 @@ function BigDebuffs:AttachUnitFrame(unit)
             frame:SetPoint(unpack(self.db.profile.unitFrames[unit].position))
         else
             -- No saved position, anchor to the blizzard position
-            if WOW_PROJECT_ID ~= WOW_PROJECT_CLASSIC then LoadAddOn("Blizzard_ArenaUI") end
+            if WOW_PROJECT_ID_RCE ~= WOW_PROJECT_CLASSIC then LoadAddOn("Blizzard_ArenaUI") end
             local relativeFrame = _G[anchors.Blizzard.units[unit]] or UIParent
             frame:SetPoint("CENTER", relativeFrame, "CENTER")
         end
@@ -758,9 +757,14 @@ function BigDebuffs:OnEnable()
     self:RegisterEvent("PLAYER_TARGET_CHANGED")
     self:RegisterEvent("UNIT_PET")
     self:RegisterEvent("PLAYER_ENTERING_WORLD")
-    self:RegisterEvent("ADDON_LOADED")
     self:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED")
     self:RegisterEvent("PLAYER_FOCUS_CHANGED")
+
+    if ( IsAddOnLoaded("CompactRaidFrame") ) then
+        self:ADDON_LOADED(self, "CompactRaidFrame")
+    else
+        self:RegisterEvent("ADDON_LOADED")
+    end
 
     InsertTestDebuff(8122, "Magic") -- Psychic Scream
     InsertTestDebuff(408, nil) -- Kidney Shot
@@ -852,7 +856,7 @@ function BigDebuffs:AddBigDebuffs(frame)
 
     for i = 1, maxBuffs do
         if i > frame.maxBuffs then
-        	local buffName = buffPrefix .. i
+            local buffName = buffPrefix .. i
             local buffFrame = _G[buffName] or CreateFrame("Button", buffName, frame, "CompactBuffTemplate")
 
             buffFrame:ClearAllPoints()
@@ -863,7 +867,7 @@ function BigDebuffs:AddBigDebuffs(frame)
             end
 
             buffFrame:SetID(i)
-           	buffFrame:SetParent(Parent)
+            buffFrame:SetParent(Parent)
             buffFrame:SetSize(FirstBuff:GetSize())
         end
     end
@@ -901,7 +905,7 @@ function BigDebuffs:AddBigDebuffs(frame)
         big.cooldown:SetHideCountdownNumbers(not self.db.profile.raidFrames.cooldownCount)
         big.cooldown.noCooldownCount = not self.db.profile.raidFrames.cooldownCount
 
-       	big:SetParent(Parent)
+        big:SetParent(Parent)
         big.cooldown:SetDrawEdge(false)
         frame.BigDebuffs[i] = big
         big:Hide()
@@ -914,18 +918,18 @@ end
 local pending = {}
 
 local function CompactUnitFrame_UpdateAll_Hook(frame)
-	if not BigDebuffs.db.profile then return end
-	if not BigDebuffs.db.profile.raidFrames then return end
-	if not BigDebuffs.db.profile.raidFrames.enabled then return end
-	if frame:IsForbidden() then return end
-	local name = frame:GetName()
-	if not name or not name:match("^Compact") then return end
-	if InCombatLockdown() and not frame.BigDebuffs then
-		if not pending[frame] then pending[frame] = true end
---	if not IsInGroup() or GetNumGroupMembers() > 5 then return end
-	else
-		BigDebuffs:AddBigDebuffs(frame)
-	end
+    if not BigDebuffs.db.profile then return end
+    if not BigDebuffs.db.profile.raidFrames then return end
+    if not BigDebuffs.db.profile.raidFrames.enabled then return end
+    if frame:IsForbidden() then return end
+    local name = frame:GetName()
+    if not name or not name:match("^Compact") then return end
+    if InCombatLockdown() and not frame.BigDebuffs then
+        if not pending[frame] then pending[frame] = true end
+--  if not IsInGroup() or GetNumGroupMembers() > 5 then return end
+    else
+        BigDebuffs:AddBigDebuffs(frame)
+    end
 end
 
 function BigDebuffs:PLAYER_REGEN_ENABLED()
@@ -1392,10 +1396,17 @@ end
 
 function BigDebuffs:UNIT_AURA(unit)
     if not self.db.profile.unitFrames.enabled or
-        not self.db.profile.unitFrames[unit:gsub("%d", "")].enabled or
-        (GetNumGroupMembers() > 5 and unit:match("party"))
+        not self.db.profile.unitFrames[unit:gsub("%d", "")].enabled
     then
         return
+    elseif (GetNumGroupMembers() > 5 and unit:match("party")) then
+        local frame = self.UnitFrames[unit]
+        if ( frame and frame.current ) then
+            frame:Hide()
+            frame.current = nil
+        else
+            return
+        end
     end
 
     self:AttachUnitFrame(unit)
@@ -1522,25 +1533,21 @@ function BigDebuffs:ShowInRaids()
     return true;
 end
 
-function BigDebuffs:ADDON_LOADED(Self, AddOn)
-	if ( CRF == nil ) then
-		CRF = (CompactRaidFrameContainer or CompactRaidFrameDB) or false
+function BigDebuffs:ADDON_LOADED(self, addon)
+    if ( addon == "CompactRaidFrame" ) then
+        Default_CompactUnitFrame_UtilIsPriorityDebuff = CompactUnitFrame_UtilIsPriorityDebuff
 
-		if ( CRF ) then
-			Default_CompactUnitFrame_UtilIsPriorityDebuff = CompactUnitFrame_UtilIsPriorityDebuff
+        hooksecurefunc("CompactUnitFrame_UpdateAll", CompactUnitFrame_UpdateAll_Hook)
+        hooksecurefunc("CompactUnitFrame_UpdateBuffs", CompactUnitFrame_UpdateBuffs_Hook)
+        hooksecurefunc("CompactUnitFrame_UpdateDebuffs", CompactUnitFrame_UpdateDebuffs_Hook)
+        hooksecurefunc("CompactUnitFrame_HideAllDebuffs", HideBigDebuffs)
 
-			hooksecurefunc("CompactUnitFrame_UpdateAll", CompactUnitFrame_UpdateAll_Hook)
-			hooksecurefunc("CompactUnitFrame_UpdateBuffs", CompactUnitFrame_UpdateBuffs_Hook)
-			hooksecurefunc("CompactUnitFrame_UpdateDebuffs", CompactUnitFrame_UpdateDebuffs_Hook)
-			hooksecurefunc("CompactUnitFrame_HideAllDebuffs", HideBigDebuffs)
-		end
-	end
-
-	self:UnregisterEvent("ADDON_LOADED")
+        self:UnregisterEvent("ADDON_LOADED")
+    end
 end
 
 function BigDebuffs:PLAYER_ENTERING_WORLD()
-	for i = 1, #units do
+    for i = 1, #units do
         self:UNIT_AURA(units[i])
     end
 end

@@ -1,3 +1,7 @@
+if ( WOW_PROJECT_ID_RCE ~= WOW_PROJECT_WRATH_CLASSIC ) then
+	return
+end
+
 local addonName, addon = ...
 
 local BUFF_DEFENSIVE = "buffs_defensive"

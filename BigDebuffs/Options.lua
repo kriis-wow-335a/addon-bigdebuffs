@@ -2,6 +2,8 @@ local BigDebuffs = LibStub("AceAddon-3.0"):GetAddon("BigDebuffs")
 local L = LibStub("AceLocale-3.0"):GetLocale("BigDebuffs")
 local LibSharedMedia = LibStub("LibSharedMedia-3.0")
 
+local GetSpellTexture = C_GetSpellTexture
+
 local WarningDebuffs = {}
 if WOW_PROJECT_ID ~= WOW_PROJECT_CLASSIC then
     for i = 1, #BigDebuffs.WarningDebuffs do

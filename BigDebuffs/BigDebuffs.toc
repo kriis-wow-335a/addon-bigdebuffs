@@ -1,7 +1,7 @@
 ## Interface: 30300
 ## Title: BigDebuffs
 ## Notes: Increases the debuff size of crowd control effects on the Blizzard CompactRaidFrames
-## Version: 1.0.6
+## Version: 1.0.10
 ## Author: Jordon / Tsoukie
 ## SavedVariables: BigDebuffsDB
 ## RequiredDeps: !!!ClassicAPI
@@ -23,5 +23,7 @@ Libs\LibSharedMedia-3.0\lib.xml
 Locales\Locales.xml
 BigDebuffs.xml
 BigDebuffs_Wrath.lua
+BigDebuffs_TBC.lua
+BigDebuffs_Vanilla.lua
 BigDebuffs.lua
 Options.lua
