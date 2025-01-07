@@ -13,7 +13,7 @@
 
 ---
 ### Features:
-- **CompactRaidFrame:** _Full support for [CompactRaidFrame](https://gitlab.com/Tsoukie/compactraidframe-3.3.5)_
+- **Tsoukie CompactRaidFrame:** _Full support for [Tsoukie CompactRaidFrame](https://gitlab.com/Tsoukie/compactraidframe-3.3.5)_
 - **Anchor:** _Anchor BigDebuffs to the inner (default), left, or right of the raid frames_
 - **Increase Maximum Buffs:** _Sets the maximum buffs displayed to six_
 - **Scale:** _Set the scale of the various types of debuffs_
