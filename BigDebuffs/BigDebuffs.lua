@@ -1,5 +1,4 @@
 -- BigDebuffs by Jordon
--- 3.3.5 backport by Tsoukie
 
 local addonName, addon = ...
 

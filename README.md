@@ -1,72 +1,74 @@
-# BigDebuffs for 3.3.5a client (WotLK, TBC, Vanilla)
-**`BigDebuffs is an addon that hooks the Blizzard raid frames to increase the debuff size of crowd control effects. Additionally, it replaces unit frame portraits with debuff durations when important debuffs are present.`**
+<a><img src="https://gitlab.com/-/project/72272686/uploads/9d9775610d84c376884991106b679efa/intro.jpg" width="100%" /></a>
 
-<img src="https://i.imgur.com/phPWWIn.jpg" width="50%">
+<br />
 
----
+# BigDebuffs
 
-### ⚠ Note: This version is not related or affiliated with the official retail/classic addon!
-### 📥 [Installation](#-installation-1)
-### 📋 [Report Issue](https://gitlab.com/Tsoukie/bigdebuffs-3.3.5/-/issues)
-### 💬 [FAQ](#-faq-1)
-### ❤️ [Support & Credit](#%EF%B8%8F-support-credit-1)
+This is an addon designed to optimize your experience by hooking into unit frames, replacing portraits with duration timers whenever important auras are present, ensuring you have immediate visibility of key effects. Additionally, it increases the debuff size of crowd control effects when using [Compact Raid Frame](https://gitlab.com/Tsoukie/compactraidframe-3.3.5), making it easier to identify and manage these crucial moments during intense encounters. With [**BigDebuffs**](#), you can enhance your situational awareness and improve your gameplay!
 
----
-### Features:
-- **Tsoukie CompactRaidFrame:** _Full support for [Tsoukie CompactRaidFrame](https://gitlab.com/Tsoukie/compactraidframe-3.3.5)_
-- **Anchor:** _Anchor BigDebuffs to the inner (default), left, or right of the raid frames_
-- **Increase Maximum Buffs:** _Sets the maximum buffs displayed to six_
-- **Scale:** _Set the scale of the various types of debuffs_
-- **Warning Debuffs:** _Always show warning debuffs when BigDebuffs are displayed_
-- **Unit Frames:** _Show BigDebuffs on the unit frames_
-- **Profiles:** _Create custom profiles_
+#### ⋮ KEY FEATURES
 
-### Commands:
-- **`/bd`** _Display config window_
+- Display crowd control and other important effects on unit frames.
+- Ability to anchor icons to unit frames, or manually position them on the screen.
+- Many options to adjust sizes, priorities, spells etc.
+- Support for [Compact Raid Frame](https://gitlab.com/Tsoukie/compactraidframe-3.3.5)
 
-<!-- blank line -->
-<br>
-<!-- blank line -->
+#### ⋮ COMMANDS
 
-# 📥 Installation
+<kbd>/bd</kbd> 
 
-1. Download Latest Release `[.zip, .gz, ...]`:
-	- <a href="https://gitlab.com/Tsoukie/bigdebuffs-3.3.5/-/releases/permalink/latest" target="_blank">`📥 BigDebuffs-3.3.5`</a>
-	- <a href="https://gitlab.com/Tsoukie/classicapi/-/releases/permalink/latest" target="_blank">`📥 ClassicAPI`</a> **⚠Required**
-2. Extract **both** the downloaded compressed files _(eg. Right-Click -> Extract-All)_.
-3. Navigate within each extracted folder(s) looking for the following: `!!!ClassicAPI` or `BigDebuffs`.
-4. Move folder(s) named `!!!ClassicAPI` or `BigDebuffs` to your `Interface\AddOns\` folder.
-5. Re-launch game.
+> [!note] ↳ Still looking for more information?
+> You may find additional details on the [**Wiki**](https://gitlab.com/Tsoukie/bigdebuffs-3.3.5/-/wikis/home).
 
-<!-- blank line -->
-<br>
-<!-- blank line -->
+<br />
 
+<a><img src="https://gitlab.com/-/project/72272686/uploads/a2d0d35aa38286f51a9debd291d396ec/teaser.jpg" width="100%" /></a>
 
-# 💬 FAQ
+<br />
 
-> Does this have nameplate crowd control?
+# Download & Install
 
-No. It was completely removed due to limitations with the older (3.3.5a) client.
+Latest Release and Changes `[.zip, .tar.gz, ...]`:
 
-> I found a bug!
+#### &nbsp;&nbsp;&nbsp;&nbsp;⇣ <a href="https://gitlab.com/Tsoukie/bigdebuffs-3.3.5/-/releases" target="_blank">BigDebuffs</a>
 
-Please 📋 [report the issue](https://gitlab.com/Tsoukie/bigdebuffs-3.3.5/-/issues) with as much detail as possible.
+#### &nbsp;&nbsp;&nbsp;&nbsp;⇣ <a href="https://gitlab.com/Tsoukie/classicapi/-/releases" target="_blank">ClassicAPI</a> <code>Required</code>
 
-<!-- blank line -->
-<br>
-<!-- blank line -->
+Required Client Version: 3.3.5a (Vanilla, TBC, WotLK) | <a href="https://gitlab.com/Tsoukie/bigdebuffs-3.3.5/-/releases" target="_blank">⌕ All Releases</a>
 
+<details>
+<summary>Installation Instructions</summary>
 
-# ❤️ Support & Credit
- 
-If you wish to show some support you can do so [here](https://streamlabs.com/tsoukielol/tip). Tips are completely voluntary and aren't required to download my projects, however, they are _very_ much appreciated. They allow me to devote more time to creating things I truly enjoy. 💜
+1. Extract the downloaded compressed files _(eg. Right-Click -> Extract-All)_.
+2. Navigate within each extracted folder(s) looking for the following: `BigDebuffs` or `!!!ClassicAPI`.
+3. Move folder(s) named `BigDebuffs` or `!!!ClassicAPI` to your client `Interface\AddOns\` folder.
+4. Re-launch client.
 
-<!-- blank line -->
-<br>
-<!-- blank line -->
-  
-_This_ version is modified and maintained by [Tsoukie](https://gitlab.com/Tsoukie/) and is **not** related or affiliated with any other version.
+**Directory Structure:**
+<pre>
+Client Directory
+└── Interface
+    └── AddOns
+        └── BigDebuffs
+            └── BigDebuffs.toc
+            └── ...
+</pre>
+</details>
 
-### Original AddOn
-**Author:** [Jordon](https://github.com/jordonwow/) (not related/affiliated with this version)
+<br />
+
+# Reporting Issues
+
+If you experience any problems, please report the issue [here](https://gitlab.com/Tsoukie/bigdebuffs-3.3.5/-/issues). Doing so is the best way for us track and prioritize concerns effectively, giving us time to evaluate and investigate issues. Your contributions are valuable in improving the project for everyone!
+
+<br />
+
+# Acknowledgments
+
+This project is maintained by [**Tsoukie**](https://gitlab.com/Tsoukie/) and is **not** related or affiliated with any other version.
+
+My projects started as personal endeavors, driven by my own interests and passions. While tips are not necessary, they are genuinely appreciated and help in sustaining ongoing development and improvements. If you're feeling generous enough to buy me a coffee, you can do so [**here**](https://streamlabs.com/tsoukielol/tip). 💜
+
+#### ⋮ CONTRIBUTORS
+
+This project is based on [**BigDebuffs**](https://www.curseforge.com/wow/addons/bigdebuffs) by [**Jordan**](https://www.curseforge.com/members/jordons/projects).
