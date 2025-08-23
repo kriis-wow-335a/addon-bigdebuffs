@@ -1040,7 +1040,6 @@ function BigDebuffs:GetAuraPriority(id)
     return self.db.profile.priority[self.Spells[id].type] or 0
 end
 
-
 --classic and BigDebuffs:ShowBigDebuffs()
 
 local CompactUnitFrame_UtilSetDebuff = function(debuffFrame, unit, index, filter, isBossAura, isBossBuff, ...)
@@ -1147,7 +1146,7 @@ local function CompactUnitFrame_UtilShouldDisplayDebuff(unit, index, filter)
 end
 
 local function CompactUnitFrame_UpdateDebuffs_Hook(frame)
-    if (not frame.debuffFrames or not frame.optionTable.displayDebuffs) then
+    if ( not frame.debuffFrames or not frame.optionTable.displayDebuffs ) then
         CompactUnitFrame_HideAllDebuffs(frame);
         return;
     end
@@ -1156,17 +1155,18 @@ local function CompactUnitFrame_UpdateDebuffs_Hook(frame)
     local frameNum = 1;
     local filter = nil;
     local maxDebuffs = frame.maxDebuffs;
+--[[
     --Show both Boss buffs & debuffs in the debuff location
     --First, we go through all the debuffs looking for any boss flagged ones.
-    while (frameNum <= maxDebuffs) do
+    while ( frameNum <= maxDebuffs ) do
         local debuffName = UnitDebuff(frame.displayedUnit, index, filter);
-        if (debuffName) then
-            if (CompactUnitFrame_UtilIsBossDebuff(frame.displayedUnit, index, filter, false)) then
+        if ( debuffName ) then
+            if ( CompactUnitFrame_UtilIsBossAura(frame.displayedUnit, index, filter, false) ) then
                 local debuffFrame = frame.debuffFrames[frameNum];
                 CompactUnitFrame_UtilSetDebuff(debuffFrame, frame.displayedUnit, index, filter, true, false);
                 frameNum = frameNum + 1;
                 --Boss debuffs are about twice as big as normal debuffs, so display one less.
-                local bossDebuffScale = (debuffFrame.baseSize + BOSS_DEBUFF_SIZE_INCREASE)/debuffFrame.baseSize;
+                local bossDebuffScale = (debuffFrame.baseSize + BOSS_DEBUFF_SIZE_INCREASE)/debuffFrame.baseSize
                 maxDebuffs = maxDebuffs - (bossDebuffScale - 1);
             end
         else
@@ -1175,12 +1175,31 @@ local function CompactUnitFrame_UpdateDebuffs_Hook(frame)
         index = index + 1;
     end
 
+    --Then we go through all the buffs looking for any boss flagged ones.
+    index = 1;
+    while ( frameNum <= maxDebuffs ) do
+        local debuffName = UnitBuff(frame.displayedUnit, index, filter);
+        if ( debuffName ) then
+            if ( CompactUnitFrame_UtilIsBossAura(frame.displayedUnit, index, filter, true) ) then
+                local debuffFrame = frame.debuffFrames[frameNum];
+                CompactUnitFrame_UtilSetDebuff(debuffFrame, frame.displayedUnit, index, filter, true, true);
+                frameNum = frameNum + 1;
+                --Boss debuffs are about twice as big as normal debuffs, so display one less.
+                local bossDebuffScale = (debuffFrame.baseSize + BOSS_DEBUFF_SIZE_INCREASE)/debuffFrame.baseSize
+                maxDebuffs = maxDebuffs - (bossDebuffScale - 1);
+            end
+        else
+            break;
+        end
+        index = index + 1;
+    end
+]]
     --Now we go through the debuffs with a priority (e.g. Weakened Soul and Forbearance)
     index = 1;
-    while (frameNum <= maxDebuffs) do
+    while ( frameNum <= maxDebuffs ) do
         local debuffName = UnitDebuff(frame.displayedUnit, index, filter);
-        if (debuffName) then
-            if (CompactUnitFrame_UtilIsPriorityDebuff_BD(frame.displayedUnit, index, filter)) then
+        if ( debuffName ) then
+            if ( CompactUnitFrame_UtilIsPriorityDebuff_BD(frame.displayedUnit, index, filter) ) then
                 local debuffFrame = frame.debuffFrames[frameNum];
                 CompactUnitFrame_UtilSetDebuff(debuffFrame, frame.displayedUnit, index, filter, false, false);
                 frameNum = frameNum + 1;
@@ -1191,20 +1210,18 @@ local function CompactUnitFrame_UpdateDebuffs_Hook(frame)
         index = index + 1;
     end
 
-    if (frame.optionTable.displayOnlyDispellableDebuffs) then
+    if ( frame.optionTable.displayOnlyDispellableDebuffs ) then
         filter = "RAID";
     end
 
     index = 1;
     --Now, we display all normal debuffs.
-    if (frame.optionTable.displayNonBossDebuffs) then
-        while (frameNum <= maxDebuffs) do
+    if ( frame.optionTable.displayNonBossDebuffs ) then
+        while ( frameNum <= maxDebuffs ) do
             local debuffName = UnitDebuff(frame.displayedUnit, index, filter);
-            if (debuffName) then
-                if (
-                    CompactUnitFrame_UtilShouldDisplayDebuff(frame.displayedUnit, index, filter) and
-                        not CompactUnitFrame_UtilIsBossDebuff(frame.displayedUnit, index, filter, false) and
-                        not CompactUnitFrame_UtilIsPriorityDebuff_BD(frame.displayedUnit, index, filter)) then
+            if ( debuffName ) then
+                if ( CompactUnitFrame_UtilShouldDisplayDebuff(frame.displayedUnit, index, filter) and not CompactUnitFrame_UtilIsBossAura(frame.displayedUnit, index, filter, false) and
+                    not CompactUnitFrame_UtilIsPriorityDebuff(frame.displayedUnit, index, filter)) then
                     local debuffFrame = frame.debuffFrames[frameNum];
                     CompactUnitFrame_UtilSetDebuff(debuffFrame, frame.displayedUnit, index, filter, false, false);
                     frameNum = frameNum + 1;
@@ -1216,7 +1233,7 @@ local function CompactUnitFrame_UpdateDebuffs_Hook(frame)
         end
     end
 
-    for i = frameNum, frame.maxDebuffs do
+    for i=frameNum, frame.maxDebuffs do
         local debuffFrame = frame.debuffFrames[i];
         debuffFrame:Hide();
     end
@@ -1249,7 +1266,7 @@ local function CompactUnitFrame_UpdateBuffs_Hook(frame)
     while (frameNum <= maxBuffs) do
         local buffName = UnitBuff(frame.displayedUnit, index, filter);
         if ( buffName ) then
-            if ( CompactUnitFrame_UtilShouldDisplayBuff(frame.displayedUnit, index, filter) and not CompactUnitFrame_UtilIsBossDebuff(frame.displayedUnit, index, filter, true) ) then
+            if ( CompactUnitFrame_UtilShouldDisplayBuff(frame.displayedUnit, index, filter) and not CompactUnitFrame_UtilIsBossAura(frame.displayedUnit, index, filter, true) ) then
                 local buffFrame = frame.buffFrames[frameNum];
                 if buffFrame then
                     CompactUnitFrame_UtilSetBuff(buffFrame, frame.displayedUnit, index, filter);
