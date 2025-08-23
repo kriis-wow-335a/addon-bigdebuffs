@@ -1221,7 +1221,7 @@ local function CompactUnitFrame_UpdateDebuffs_Hook(frame)
             local debuffName = UnitDebuff(frame.displayedUnit, index, filter);
             if ( debuffName ) then
                 if ( CompactUnitFrame_UtilShouldDisplayDebuff(frame.displayedUnit, index, filter) and not CompactUnitFrame_UtilIsBossAura(frame.displayedUnit, index, filter, false) and
-                    not CompactUnitFrame_UtilIsPriorityDebuff(frame.displayedUnit, index, filter)) then
+                    not CompactUnitFrame_UtilIsPriorityDebuff_BD(frame.displayedUnit, index, filter)) then
                     local debuffFrame = frame.debuffFrames[frameNum];
                     CompactUnitFrame_UtilSetDebuff(debuffFrame, frame.displayedUnit, index, filter, false, false);
                     frameNum = frameNum + 1;
