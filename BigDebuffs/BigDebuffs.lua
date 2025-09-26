@@ -6,7 +6,6 @@ local UnitChannelInfo = C_UnitChannelInfo
 local GetSpellTexture = C_GetSpellTexture
 
 BigDebuffs = LibStub("AceAddon-3.0"):NewAddon(addonName, "AceEvent-3.0", "AceHook-3.0")
-local LibSharedMedia = LibStub("LibSharedMedia-3.0")
 
 -- Defaults
 local defaults = {
