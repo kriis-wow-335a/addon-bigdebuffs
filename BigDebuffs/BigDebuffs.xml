@@ -8,14 +8,17 @@
     <Button name="BigDebuffsDebuffTemplate" inherits="CompactDebuffTemplate" virtual="true">
         <Scripts>
             <OnEnter>
-                GameTooltip:SetOwner(self, "ANCHOR_RIGHT", 0, 0);
                 if self.spellId and self.spellId ~= true then
-                    GameTooltip:SetSpellByID(self.spellId);
+                    GameTooltip:SetOwner(self, "ANCHOR_RIGHT");
+                    local ID = self:GetID();
+                    if ( ID == -1 ) then
+                    	GameTooltip:SetHyperlink("spell:"..self.spellId);
+                    else
+                    	GameTooltip:SetUnitDebuff(self:GetParent():GetParent().displayedUnit, ID);
+                    end
+                    PropagateTooltipMouseClick(self);
                 end
             </OnEnter>
-            <OnLeave>
-                GameTooltip:Hide();
-            </OnLeave>
         </Scripts>
     </Button>
     <Button name="BigDebuffsUnitFrameTemplate" parent="UIParent" hidden="true" dontSavePosition="true" virtual="true">
@@ -66,8 +69,8 @@
             <OnUpdate>
 				if ( self:IsMouseOver() and BigDebuffs.db.profile.unitFrames.tooltips ) then
 					GameTooltip:SetOwner(self, "ANCHOR_RIGHT", 0, 0);
-					if self.interrupt then
-						GameTooltip:SetSpellByID(self.interrupt)
+					if self.buff == -1 then
+                        GameTooltip:SetHyperlink("spell:"..self:GetID());
 					elseif self.buff then
 						GameTooltip:SetUnitBuff(self.unit, self:GetID());
 					else

@@ -3,7 +3,7 @@
 local addonName, addon = ...
 
 local UnitChannelInfo = C_UnitChannelInfo
-local GetSpellTexture = C_GetSpellTexture
+local GetSpellTexture = C_Spell.GetSpellTexture
 
 BigDebuffs = LibStub("AceAddon-3.0"):NewAddon(addonName, "AceEvent-3.0", "AceHook-3.0")
 
@@ -1487,7 +1487,7 @@ function BigDebuffs:UNIT_AURA(unit)
             debuff = spellId
             expires = spell.expires
             icon = GetSpellTexture(spellId)
-            interrupt = spellId
+            buff = -1
         end
     end
 
