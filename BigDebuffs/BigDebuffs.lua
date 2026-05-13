@@ -577,6 +577,7 @@ function BigDebuffs:AttachUnitFrame(unit)
         frame = CreateFrame("Button", frameName, UIParent, "BigDebuffsUnitFrameTemplate")
         self.UnitFrames[unit] = frame
         frame:SetScript("OnEvent", function() self:UNIT_AURA(unit) end)
+        frame.cooldown:SetFrameLevel(1)
         frame.cooldown:SetHideCountdownNumbers(not self.db.profile.unitFrames.cooldownCount)
         frame.cooldown.noCooldownCount = not self.db.profile.unitFrames.cooldownCount
         frame.icon:SetDrawLayer("BORDER")
@@ -584,8 +585,6 @@ function BigDebuffs:AttachUnitFrame(unit)
         frame:RegisterForDrag("LeftButton")
         frame:SetMovable(true)
         frame.unit = unit
-
-        frame.cooldown:SetFrameLevel(1)
     end
 
     frame:EnableMouse(self.test)
@@ -628,7 +627,6 @@ function BigDebuffs:AttachUnitFrame(unit)
     if frame.anchor then
         if frame.blizzard then
             -- Blizzard Frame
-            if frame.anchor.SetDrawLayer then frame.anchor:SetDrawLayer("BACKGROUND") end
             local parent = frame.anchor.portrait and frame.anchor.portrait:GetParent() or frame.anchor:GetParent()
             frame:SetParent(parent)
             if unit == "player" then
@@ -639,11 +637,12 @@ function BigDebuffs:AttachUnitFrame(unit)
 
             if frame.anchor.portrait then
                 frame.anchor.portrait:SetDrawLayer("BACKGROUND")
-            elseif frame.anchor.SetDrawLayer then
+            end
+            if frame.anchor.SetDrawLayer then
                 frame.anchor:SetDrawLayer("BACKGROUND")
             end
         else
-            frame:SetParent(frame.parent and frame.parent or frame.anchor)
+            frame:SetParent(frame.parent or frame.anchor)
             frame:SetFrameLevel(99)
         end
 
@@ -694,18 +693,7 @@ function BigDebuffs:AttachUnitFrame(unit)
                 frame:SetSize(height, height)
             end
         else
-            if frame.blizzard then
-                frame:ClearAllPoints()
-                frame:SetPoint("CENTER", frame.anchor, -1, -1)
-                local W, H = frame.anchor:GetSize()
-                if ( unit == "player" or unit == "target" or unit == "focus" ) then
-                    W = W - 5
-                    H = H - 5
-                end
-                frame:SetSize(W-5, H-5)
-            else
-                frame:SetAllPoints(frame.anchor)
-            end
+            frame:SetAllPoints(frame.anchor)
         end
     else
         -- Manual
@@ -1501,12 +1489,10 @@ function BigDebuffs:UNIT_AURA(unit)
                 -- fix Obsidian Claw icon
                 --icon = icon == 611425 and 1508487 or icon
 
-                frame.icon:SetTexture(icon)
-                frame.icon:SetTexCoord(0.1, 0.9, 0.1, 0.9)
-
-                -- Mask
+                frame.cooldown:SetSwipeTexture("Interface\\CharacterFrame\\TempPortraitAlphaMaskSmall")
                 SetPortraitToTexture(frame.icon, icon)
             else
+            	frame.cooldown:SetSwipeTexture(nil)
                 frame.icon:SetTexture(icon)
                 frame.icon:SetTexCoord(0, 1, 0, 1)
             end
