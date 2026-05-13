@@ -1,5 +1,5 @@
 if ( WOW_PROJECT_ID_RCE ~= WOW_PROJECT_WRATH_CLASSIC ) then
-	return
+    return
 end
 
 local addonName, addon = ...
@@ -190,7 +190,7 @@ addon.Spells = {
         [10953] = { parent = 453 },
         [25596] = { parent = 453 },
     [17] = { type = BUFF_DEFENSIVE }, -- Power Word: Shield
-    	[592] = { parent = 17 },
+        [592] = { parent = 17 },
         [600] = { parent = 17 },
         [3747] = { parent = 17 },
         [6065] = { parent = 17 },

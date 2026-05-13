@@ -1,5 +1,5 @@
 if ( WOW_PROJECT_ID_RCE ~= WOW_PROJECT_CLASSIC ) then
-	return
+    return
 end
 
 local addonName, addon = ...
@@ -119,7 +119,7 @@ addon.Spells = {
     -- Priest
 
     [17] = { type = BUFF_DEFENSIVE }, -- Power Word: Shield
-    	[592] = { parent = 17 },
+        [592] = { parent = 17 },
         [600] = { parent = 17 },
         [3747] = { parent = 17 },
         [6065] = { parent = 17 },
