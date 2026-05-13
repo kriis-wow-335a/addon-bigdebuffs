@@ -149,12 +149,13 @@ addon.Spells = {
 
     -- Priest
 
-    [17] = { type = BUFF_DEFENSIVE }, -- Power Word: Shield
+
     [453] = { type = BUFF_OTHER }, -- Mind Soothe
         [8192] = { parent = 453 },
         [10953] = { parent = 453 },
         [25596] = { parent = 453 },
-    [592] = { parent = 17 }, -- Power Word: Shield
+    [17] = { type = BUFF_DEFENSIVE }, -- Power Word: Shield
+    	[592] = { parent = 17 },
         [600] = { parent = 17 },
         [3747] = { parent = 17 },
         [6065] = { parent = 17 },
@@ -163,6 +164,8 @@ addon.Spells = {
         [10899] = { parent = 17 },
         [10900] = { parent = 17 },
         [10901] = { parent = 17 },
+        [25217] = { parent = 17 },
+        [25218] = { parent = 17 },
     [605] = { type = CROWD_CONTROL }, -- Mind Control
         [10911] = { parent = 605 },
         [10912] = { parent = 605 },

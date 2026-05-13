@@ -185,22 +185,12 @@ addon.Spells = {
 
     -- Priest
 
-    -- WoTLK
-    [20711] = { type = BUFF_DEFENSIVE, },  -- Spirit of Redemption
-    [47585] = { type = IMMUNITY, },  -- Dispersion
-    [47788] = { type = BUFF_DEFENSIVE, },  -- Guardian Spirit
-    [48066] = { type = BUFF_OTHER, }, -- Power Word: Shield
-    [64044] = { type = CROWD_CONTROL, }, -- Psychic Horror (Horrify)
-    [64058] = { type = CROWD_CONTROL, }, -- Psychic Horror (Disarm)
-    [64843] = { type = BUFF_DEFENSIVE, },  -- Divine Hymn
-    [64901] = { type = BUFF_DEFENSIVE, }, -- Hymn of Hope
-
-    [17] = { type = BUFF_DEFENSIVE }, -- Power Word: Shield
     [453] = { type = BUFF_OTHER }, -- Mind Soothe
         [8192] = { parent = 453 },
         [10953] = { parent = 453 },
         [25596] = { parent = 453 },
-    [592] = { parent = 17 }, -- Power Word: Shield
+    [17] = { type = BUFF_DEFENSIVE }, -- Power Word: Shield
+    	[592] = { parent = 17 },
         [600] = { parent = 17 },
         [3747] = { parent = 17 },
         [6065] = { parent = 17 },
@@ -209,6 +199,8 @@ addon.Spells = {
         [10899] = { parent = 17 },
         [10900] = { parent = 17 },
         [10901] = { parent = 17 },
+        [25217] = { parent = 17 },
+        [25218] = { parent = 17 },
     [605] = { type = CROWD_CONTROL }, -- Mind Control
         [10911] = { parent = 605 },
         [10912] = { parent = 605 },
@@ -229,14 +221,18 @@ addon.Spells = {
     [33206] = { type = BUFF_DEFENSIVE }, -- Pain Suppression
     [14751] = { type = BUFF_DEFENSIVE }, -- Inner Focus
 
-    -- Warlock
-
     -- WoTLK
-    [47241] = { type = BUFF_OFFENSIVE, }, -- Metamorphosis
-    [47860] = { type = CROWD_CONTROL, },  -- Death Coil
-    [47986] = { type = BUFF_OTHER, }, -- Sacrifice
-    [47995] = { type = CROWD_CONTROL, }, -- Intercept (Felguard)
-    [60995] = { type = CROWD_CONTROL, }, -- Demon Charge (Metamorphosis)
+    [20711] = { type = BUFF_DEFENSIVE, },  -- Spirit of Redemption
+    [47585] = { type = IMMUNITY, },  -- Dispersion
+    [47788] = { type = BUFF_DEFENSIVE, },  -- Guardian Spirit
+    [48065] = { type = BUFF_OTHER, }, -- Power Word: Shield
+        [48066] = { parent = 48065 },
+    [64044] = { type = CROWD_CONTROL, }, -- Psychic Horror (Horrify)
+    [64058] = { type = CROWD_CONTROL, }, -- Psychic Horror (Disarm)
+    [64843] = { type = BUFF_DEFENSIVE, },  -- Divine Hymn
+    [64901] = { type = BUFF_DEFENSIVE, }, -- Hymn of Hope
+
+    -- Warlock
 
     [24259] = { type = CROWD_CONTROL }, -- Spell Lock Silence
     [6358] = { type = CROWD_CONTROL }, -- Seduction
@@ -285,7 +281,21 @@ addon.Spells = {
         [30195] = { parent = 30153 },
         [30197] = { parent = 30153 },
 
+    -- WoTLK
+    [47241] = { type = BUFF_OFFENSIVE, }, -- Metamorphosis
+    [47860] = { type = CROWD_CONTROL, },  -- Death Coil
+    [47986] = { type = BUFF_OTHER, }, -- Sacrifice
+    [47995] = { type = CROWD_CONTROL, }, -- Intercept (Felguard)
+    [60995] = { type = CROWD_CONTROL, }, -- Demon Charge (Metamorphosis)
+
     -- Shaman
+
+    [8178] = { type = IMMUNITY_SPELL }, -- Grounding Totem Effect
+    [16188] = { type = BUFF_DEFENSIVE }, -- Nature's Swiftness
+    [12548] = { type = ROOT }, -- Frost Shock
+    [39796] = { type = CROWD_CONTROL }, -- Stoneclaw Totem
+    [16166] = { type = BUFF_OFFENSIVE }, -- Elemental Mastery
+    [30823] = { type = BUFF_DEFENSIVE }, -- Shamanistic Rage
 
     -- WoTLK
     [2825] = { type = BUFF_OFFENSIVE },  -- Bloodlust
@@ -299,25 +309,7 @@ addon.Spells = {
     [63685] = { type = ROOT, }, -- Freeze (Enhancement)
     [64695] = { type = ROOT, }, -- Earthgrab (Elemental)
 
-    [8178] = { type = IMMUNITY_SPELL }, -- Grounding Totem Effect
-    [16188] = { type = BUFF_DEFENSIVE }, -- Nature's Swiftness
-    [12548] = { type = ROOT }, -- Frost Shock
-    [39796] = { type = CROWD_CONTROL }, -- Stoneclaw Totem
-    [16166] = { type = BUFF_OFFENSIVE }, -- Elemental Mastery
-    [30823] = { type = BUFF_DEFENSIVE }, -- Shamanistic Rage
-
     -- Paladin
-
-    -- WoTLK
-    [25771] = { type = BUFF_OTHER, }, -- Forbearance
-    [31821] = { type = BUFF_DEFENSIVE, },  -- Aura Mastery
-    [31852] = { type = BUFF_DEFENSIVE, },  -- Ardent Defender
-    [48817] = { type = CROWD_CONTROL, }, -- Holy Wrath
-    [54428] = { type = BUFF_OTHER, }, -- Divine Plea
-    [58597] = { type = BUFF_OTHER, }, -- Sacred Shield Proc
-    [59578] = { type = BUFF_OTHER, }, -- The Art of War
-    [63529] = { type = CROWD_CONTROL, }, -- Silenced - Shield of the Templar
-    [64205] = { type = BUFF_DEFENSIVE, }, -- Divine Sacrifice
 
     [1022] = { type = IMMUNITY },-- Blessing of Protection
         [5599] = { parent = 1022 },
@@ -343,24 +335,18 @@ addon.Spells = {
     [31884] = { type = BUFF_OFFENSIVE }, -- Avenging Wrath
     [31842] = { type = BUFF_DEFENSIVE }, -- Divine Illumination
 
-    -- Hunter
-
     -- WoTLK
-    [1742] = { type = BUFF_DEFENSIVE, }, -- Cower (Pet)
-    [4167] = { type = ROOT, }, -- Web (Pet)
-    [26064] = { type = BUFF_DEFENSIVE, }, -- Shell Shield (Pet)
-    [26090] = { type = INTERRUPT, duration = 2, }, -- Pummel (Pet)
-    [48999] = { type = ROOT, }, -- Counterattack
-    [49012] = { type = CROWD_CONTROL, },  -- Wyvern Sting
-    [53271] = { type = BUFF_DEFENSIVE, },  -- Master's Call
-    [53359] = { type = CROWD_CONTROL, }, -- Chimera Shot - Scorpid (Disarm)
-    [53476] = { type = BUFF_DEFENSIVE, }, -- Intervene (Pet)
-    [53480] = { type = BUFF_DEFENSIVE, },  -- Roar of Sacrifice (Hunter Pet Skill)
-    [53543] = { type = CROWD_CONTROL, }, -- Snatch (Pet Disarm)
-    [53548] = { type = ROOT, }, -- Pin (Pet)
-    [53562] = { type = CROWD_CONTROL, }, -- Ravage (Pet)
-    [55509] = { type = ROOT, }, -- Venom Web Spray (Pet)
-    [60210] = { type = CROWD_CONTROL, }, -- Freezing Arrow Effect
+    [25771] = { type = BUFF_OTHER, }, -- Forbearance
+    [31821] = { type = BUFF_DEFENSIVE, },  -- Aura Mastery
+    [31852] = { type = BUFF_DEFENSIVE, },  -- Ardent Defender
+    [48817] = { type = CROWD_CONTROL, }, -- Holy Wrath
+    [54428] = { type = BUFF_OTHER, }, -- Divine Plea
+    [58597] = { type = BUFF_OTHER, }, -- Sacred Shield Proc
+    [59578] = { type = BUFF_OTHER, }, -- The Art of War
+    [63529] = { type = CROWD_CONTROL, }, -- Silenced - Shield of the Templar
+    [64205] = { type = BUFF_DEFENSIVE, }, -- Divine Sacrifice
+
+    -- Hunter
 
     [27046] = { type = BUFF_DEFENSIVE }, -- Mend Pet
     [13159] = { type = BUFF_OFFENSIVE }, -- Aspect of the Pack
@@ -407,26 +393,24 @@ addon.Spells = {
         [49049] = { parent = 19434 },
         [49050] = { parent = 19434 },
 
+    -- WoTLK
+    [1742] = { type = BUFF_DEFENSIVE, }, -- Cower (Pet)
+    [4167] = { type = ROOT, }, -- Web (Pet)
+    [26064] = { type = BUFF_DEFENSIVE, }, -- Shell Shield (Pet)
+    [26090] = { type = INTERRUPT, duration = 2, }, -- Pummel (Pet)
+    [48999] = { type = ROOT, }, -- Counterattack
+    [49012] = { type = CROWD_CONTROL, },  -- Wyvern Sting
+    [53271] = { type = BUFF_DEFENSIVE, },  -- Master's Call
+    [53359] = { type = CROWD_CONTROL, }, -- Chimera Shot - Scorpid (Disarm)
+    [53476] = { type = BUFF_DEFENSIVE, }, -- Intervene (Pet)
+    [53480] = { type = BUFF_DEFENSIVE, },  -- Roar of Sacrifice (Hunter Pet Skill)
+    [53543] = { type = CROWD_CONTROL, }, -- Snatch (Pet Disarm)
+    [53548] = { type = ROOT, }, -- Pin (Pet)
+    [53562] = { type = CROWD_CONTROL, }, -- Ravage (Pet)
+    [55509] = { type = ROOT, }, -- Venom Web Spray (Pet)
+    [60210] = { type = CROWD_CONTROL, }, -- Freezing Arrow Effect
 
     -- Druid
-
-    -- WoTLK
-    [768] = { type = BUFF_OTHER, }, -- Cat Form
-    [783] = { type = BUFF_OTHER, }, -- Travel Form
-    [9634] = { type = BUFF_OTHER, }, -- Dire Bear Form
-    [22842] = { type = BUFF_DEFENSIVE, },  -- Frenzied Regeneration
-    [24858] = { type = BUFF_OTHER, }, -- Moonkin Form
-    [33357] = { type = BUFF_OTHER, },  -- Dash
-    [33891] = { type = BUFF_OTHER, }, -- Tree of Life
-    [49802] = { type = CROWD_CONTROL, },  -- Maim
-    [49803] = { type = CROWD_CONTROL, },  -- Pounce
-    [50334] = { type = BUFF_OFFENSIVE, },  -- Berserk
-    [53201] = { type = BUFF_OFFENSIVE, }, -- Starfall
-    [53308] = { type = ROOT, },  -- Entangling Roots
-    [53312] = { type = BUFF_OTHER, }, -- Nature's Grasp
-    [53313] = { type = ROOT, }, -- Entangling Roots (From Nature's Grasp)
-    [61336] = { type = BUFF_DEFENSIVE, },  -- Survival Instincts
-    [69369] = { type = BUFF_OFFENSIVE, }, -- Predator's Swiftness
 
     [22812] = { type = BUFF_DEFENSIVE }, -- Barkskin
     [339] = { type = ROOT }, -- Entangling Roots
@@ -471,18 +455,25 @@ addon.Spells = {
         [45334] = { parent = 19675 },
     [17116] = { type = BUFF_DEFENSIVE }, -- Nature's Swiftness
 
-    -- Mage
-
     -- WoTLK
-    [41425] = { type = BUFF_OTHER, }, -- Hypothermia
-    [66] = { type = BUFF_OFFENSIVE, },  -- Invisibility
-    [42950] = { type = CROWD_CONTROL, },  -- Dragon's Breath
-    [43039] = { type = BUFF_OTHER, },  -- Ice Barrier
-    [44544] = { type = BUFF_OFFENSIVE, }, -- Fingers of Frost
-    [44572] = { type = CROWD_CONTROL, }, -- Deep Freeze
-    [54748] = { type = BUFF_OFFENSIVE, }, -- Burning Determination (Interrupt/Silence Immunity)
-    [55021] = { type = CROWD_CONTROL, }, -- Improved Counterspell
-    [64346] = { type = CROWD_CONTROL, }, -- Fiery Payback (Fire Mage Disarm)
+    [768] = { type = BUFF_OTHER, }, -- Cat Form
+    [783] = { type = BUFF_OTHER, }, -- Travel Form
+    [9634] = { type = BUFF_OTHER, }, -- Dire Bear Form
+    [22842] = { type = BUFF_DEFENSIVE, },  -- Frenzied Regeneration
+    [24858] = { type = BUFF_OTHER, }, -- Moonkin Form
+    [33357] = { type = BUFF_OTHER, },  -- Dash
+    [33891] = { type = BUFF_OTHER, }, -- Tree of Life
+    [49802] = { type = CROWD_CONTROL, },  -- Maim
+    [49803] = { type = CROWD_CONTROL, },  -- Pounce
+    [50334] = { type = BUFF_OFFENSIVE, },  -- Berserk
+    [53201] = { type = BUFF_OFFENSIVE, }, -- Starfall
+    [53308] = { type = ROOT, },  -- Entangling Roots
+    [53312] = { type = BUFF_OTHER, }, -- Nature's Grasp
+    [53313] = { type = ROOT, }, -- Entangling Roots (From Nature's Grasp)
+    [61336] = { type = BUFF_DEFENSIVE, },  -- Survival Instincts
+    [69369] = { type = BUFF_OFFENSIVE, }, -- Predator's Swiftness
+
+    -- Mage
 
     [18469] = { type = CROWD_CONTROL }, -- Improved Counterspell
     [118] = { type = CROWD_CONTROL }, -- Polymorph
@@ -538,13 +529,18 @@ addon.Spells = {
     [33395] = { type = ROOT }, -- Freeze
     [12472] = { type = BUFF_OFFENSIVE }, -- Icy Veins
 
-    -- Rogue
-
     -- WoTLK
-    [51690] = { type = BUFF_OFFENSIVE, },  -- Killing Spree
-    [51713] = { type = BUFF_OFFENSIVE, }, -- Shadow Dance
-    [51722] = {type = CROWD_CONTROL, }, -- Dismantle
-    [51724] = { type = CROWD_CONTROL, },  -- Sap
+    [41425] = { type = BUFF_OTHER, }, -- Hypothermia
+    [66] = { type = BUFF_OFFENSIVE, },  -- Invisibility
+    [42950] = { type = CROWD_CONTROL, },  -- Dragon's Breath
+    [43039] = { type = BUFF_OTHER, },  -- Ice Barrier
+    [44544] = { type = BUFF_OFFENSIVE, }, -- Fingers of Frost
+    [44572] = { type = CROWD_CONTROL, }, -- Deep Freeze
+    [54748] = { type = BUFF_OFFENSIVE, }, -- Burning Determination (Interrupt/Silence Immunity)
+    [55021] = { type = CROWD_CONTROL, }, -- Improved Counterspell
+    [64346] = { type = CROWD_CONTROL, }, -- Fiery Payback (Fire Mage Disarm)
+
+    -- Rogue
 
     [18425] = { type = CROWD_CONTROL }, -- Improved Kick
     [13750] = { type = BUFF_OFFENSIVE}, -- Adrenaline Rush
@@ -583,22 +579,13 @@ addon.Spells = {
         [57974] = { parent = 13218 }, -- Wound Poison VI
         [57975] = { parent = 13218 }, -- Wound Poison VII
 
-    -- Warrior
-
     -- WoTLK
-    [71] = { type = BUFF_OTHER }, -- Defensive Stance
-    [2457] = { type = BUFF_OTHER }, -- Battle Stance
-    [2458] = { type = BUFF_OTHER }, -- Berserker Stance
-    [2565] = { type = BUFF_DEFENSIVE }, -- Shield Block
-    [3411] = { type = BUFF_DEFENSIVE },  -- Intervene
-    [12975] = { type = BUFF_DEFENSIVE },  -- Last Stand
-    [46924] = { type = IMMUNITY, },  -- Bladestorm
-    [46968] = { type = CROWD_CONTROL, },  -- Shockwave
-    [55694] = { type = BUFF_DEFENSIVE },  -- Enraged Regeneration
-    [60503] = { type = BUFF_OFFENSIVE, }, -- Taste for Blood
-    [64849] = { type = BUFF_OFFENSIVE, }, -- Unrelenting Assault (1/2)
-    [65925] = { type = BUFF_OFFENSIVE, }, -- Unrelenting Assault (2/2)
-	[58373] = { type = ROOT }, -- Glyph of Hamstring
+    [51690] = { type = BUFF_OFFENSIVE, },  -- Killing Spree
+    [51713] = { type = BUFF_OFFENSIVE, }, -- Shadow Dance
+    [51722] = {type = CROWD_CONTROL, }, -- Dismantle
+    [51724] = { type = CROWD_CONTROL, },  -- Sap
+
+    -- Warrior
 
     [18498] = { type = CROWD_CONTROL }, -- Improved Shield Bash
     [20230] = { type = IMMUNITY }, -- Retaliation
@@ -630,5 +617,20 @@ addon.Spells = {
         [30330] = { parent = 12294 },
         [47485] = { parent = 12294 },
         [47486] = { parent = 12294 },
+
+    -- WoTLK
+    [71] = { type = BUFF_OTHER }, -- Defensive Stance
+    [2457] = { type = BUFF_OTHER }, -- Battle Stance
+    [2458] = { type = BUFF_OTHER }, -- Berserker Stance
+    [2565] = { type = BUFF_DEFENSIVE }, -- Shield Block
+    [3411] = { type = BUFF_DEFENSIVE },  -- Intervene
+    [12975] = { type = BUFF_DEFENSIVE },  -- Last Stand
+    [46924] = { type = IMMUNITY, },  -- Bladestorm
+    [46968] = { type = CROWD_CONTROL, },  -- Shockwave
+    [55694] = { type = BUFF_DEFENSIVE },  -- Enraged Regeneration
+    [60503] = { type = BUFF_OFFENSIVE, }, -- Taste for Blood
+    [64849] = { type = BUFF_OFFENSIVE, }, -- Unrelenting Assault (1/2)
+    [65925] = { type = BUFF_OFFENSIVE, }, -- Unrelenting Assault (2/2)
+    [58373] = { type = ROOT }, -- Glyph of Hamstring
 
 }

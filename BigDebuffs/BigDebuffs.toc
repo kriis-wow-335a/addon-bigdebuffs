@@ -21,8 +21,8 @@ Libs\AceLocale-3.0\AceLocale-3.0.xml
 
 Locales\Locales.xml
 BigDebuffs.xml
-BigDebuffs_Wrath.lua
-BigDebuffs_TBC.lua
-BigDebuffs_Vanilla.lua
+Spells\Wrath.lua
+Spells\TBC.lua
+Spells\Vanilla.lua
 BigDebuffs.lua
 Options.lua
