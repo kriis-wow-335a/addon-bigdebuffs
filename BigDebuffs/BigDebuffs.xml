@@ -16,7 +16,6 @@
                     else
                     	GameTooltip:SetUnitDebuff(self:GetParent():GetParent().displayedUnit, ID);
                     end
-                    PropagateTooltipMouseClick(self);
                 end
             </OnEnter>
         </Scripts>
@@ -67,19 +66,19 @@
                 BigDebuffs:SaveUnitFramePosition(self)
             </OnDragStop>
             <OnUpdate>
-				if ( self:IsMouseOver() and BigDebuffs.db.profile.unitFrames.tooltips ) then
-					GameTooltip:SetOwner(self, "ANCHOR_RIGHT", 0, 0);
-					if self.buff == -1 then
+                if ( self:IsMouseOver() and BigDebuffs.db.profile.unitFrames.tooltips ) then
+                    GameTooltip:SetOwner(self, "ANCHOR_RIGHT", 0, 0);
+                    if self.buff == -1 then
                         GameTooltip:SetHyperlink("spell:"..self:GetID());
-					elseif self.buff then
-						GameTooltip:SetUnitBuff(self.unit, self:GetID());
-					else
-						GameTooltip:SetUnitDebuff(self.unit, self:GetID());
-					end
-				elseif GameTooltip:IsOwned(self) then
-					GameTooltip:Hide();
-				end
-			</OnUpdate>
+                    elseif self.buff then
+                        GameTooltip:SetUnitBuff(self.unit, self:GetID());
+                    else
+                        GameTooltip:SetUnitDebuff(self.unit, self:GetID());
+                    end
+                elseif GameTooltip:IsOwned(self) then
+                    GameTooltip:Hide();
+                end
+            </OnUpdate>
         </Scripts>
     </Button>
 </Ui>
