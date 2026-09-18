@@ -4,21 +4,21 @@
 
 # BigDebuffs
 
-This is an addon designed to optimize your experience by hooking into unit frames, replacing portraits with duration timers whenever important auras are present, ensuring you have immediate visibility of key effects. Additionally, it increases the debuff size of crowd control effects when using [Compact Raid Frame](https://gitlab.com/Tsoukie/compactraidframe-3.3.5), making it easier to identify and manage these crucial moments during intense encounters. With [**BigDebuffs**](#), you can enhance your situational awareness and improve your gameplay!
+This is an addon designed to optimize your experience by hooking into unit frames, replacing portraits with duration timers whenever important auras are present, ensuring you have immediate visibility of key effects. Additionally, it increases the debuff size of crowd control effects when using [Compact Raid Frame](https://gitlab.com/tsoukie-3.3.5/compactraidframe-3.3.5), making it easier to identify and manage these crucial moments during intense encounters. With [**BigDebuffs**](#), you can enhance your situational awareness and improve your gameplay!
 
 #### ⋮ KEY FEATURES
 
 - Display crowd control and other important effects on unit frames.
 - Ability to anchor icons to unit frames, or manually position them on the screen.
 - Many options to adjust sizes, priorities, spells etc.
-- Support for [Compact Raid Frame](https://gitlab.com/Tsoukie/compactraidframe-3.3.5)
+- Support for [Compact Raid Frame](https://gitlab.com/tsoukie-3.3.5/compactraidframe-3.3.5)
 
 #### ⋮ COMMANDS
 
 <kbd>/bd</kbd> 
 
 > [!note] ↳ Still looking for more information?
-> You may find additional details on the [**Wiki**](https://gitlab.com/Tsoukie/bigdebuffs-3.3.5/-/wikis/home).
+> You may find additional details on the [**Wiki**](https://gitlab.com/tsoukie-3.3.5/bigdebuffs-3.3.5/-/wikis/home).
 
 <br />
 
@@ -30,11 +30,11 @@ This is an addon designed to optimize your experience by hooking into unit frame
 
 Latest Release and Changes `[.zip, .tar.gz, ...]`:
 
-#### &nbsp;&nbsp;&nbsp;&nbsp;⇣ <a href="https://gitlab.com/Tsoukie/bigdebuffs-3.3.5/-/releases" target="_blank">BigDebuffs</a>
+#### &nbsp;&nbsp;&nbsp;&nbsp;⇣ <a href="https://gitlab.com/tsoukie-3.3.5/bigdebuffs-3.3.5/-/releases" target="_blank">BigDebuffs</a>
 
-#### &nbsp;&nbsp;&nbsp;&nbsp;⇣ <a href="https://gitlab.com/Tsoukie/classicapi/-/releases" target="_blank">ClassicAPI</a> <code>Required</code>
+#### &nbsp;&nbsp;&nbsp;&nbsp;⇣ <a href="https://gitlab.com/tsoukie-3.3.5/classicapi/-/releases" target="_blank">ClassicAPI</a> <code>Required</code>
 
-Required Client Version: 3.3.5a (Vanilla, TBC, WotLK) | <a href="https://gitlab.com/Tsoukie/bigdebuffs-3.3.5/-/releases" target="_blank">⌕ All Releases</a>
+Required Client Version: 3.3.5a (Vanilla, TBC, WotLK) | <a href="https://gitlab.com/tsoukie-3.3.5/bigdebuffs-3.3.5/-/releases" target="_blank">⌕ All Releases</a>
 
 <details>
 <summary>Installation Instructions</summary>
@@ -59,7 +59,7 @@ Client Directory
 
 # Reporting Issues
 
-If you experience any problems, please report the issue [here](https://gitlab.com/Tsoukie/bigdebuffs-3.3.5/-/issues). Doing so is the best way for us track and prioritize concerns effectively, giving us time to evaluate and investigate issues. Your contributions are valuable in improving the project for everyone!
+If you experience any problems, please report the issue [here](https://gitlab.com/tsoukie-3.3.5/bigdebuffs-3.3.5/-/issues). Doing so is the best way for us track and prioritize concerns effectively, giving us time to evaluate and investigate issues. Your contributions are valuable in improving the project for everyone!
 
 <br />
 
